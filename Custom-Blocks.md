@@ -9,7 +9,14 @@ use pocketmine\block\BlockIdentifier;
 // ...
 
 public function onEnable(): void {
-	CustomiesBlockFactory::getInstance()->registerBlock(static fn(int $id) => new Block(new BlockIdentifier($id, 0), "Example Block", new BlockBreakInfo(1)), "customies:example_block");
+	CustomiesBlockFactory::getInstance()->registerBlock(
+		static fn() => new Block(new BlockIdentifier(BlockTypeIds::newId()),
+			"Example Block",
+			new BlockTypeInfo(new BlockBreakInfo(8.0))
+			),
+		"customies:example_block",
+		new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_ALL, CreativeInventoryInfo::NONE)
+	);
 }
 
 // ...
@@ -23,31 +30,7 @@ $block = CustomiesBlockFactory::getInstance()->get("customies:example_block");
 ```
 
 # Using Custom Models
-If your block contains a different model, you can provide a `Model` as the 5th argument. A model requires the following:
-- Materials: Array of materials that define how the texture is applied to specific faces
-- Texture: Name of the texture to apply to the model
-- Origin: The origin point of the selection box. `Vector3(0, 0, 0)` is the top right corner of the block
-- Size: The size of the block in pixels. This must be between `Vector3(0, 0, 0)` and `Vector3(16, 16, 16)` as the client
-  does not support blocks being larger than this
-
-```php
-use customiesdevs\customies\block\CustomiesBlockFactory;
-use customiesdevs\customies\block\Material;
-use customiesdevs\customies\block\Model;
-use pocketmine\block\BlockBreakInfo;
-use pocketmine\block\BlockIdentifier;
-use pocketmine\math\Vector3;
-
-// ...
-
-public function onEnable(): void {
-	$material = new Material(Material::TARGET_ALL, "example", Material::RENDER_METHOD_ALPHA_TEST);
-	$model = new Model([$material], "geometry.example", new Vector3(-8, 0, -8), new Vector3(16, 16, 16));
-	CustomiesBlockFactory::getInstance()->registerBlock(static fn(int $id) => new Block(new BlockIdentifier($id, 0), "Example Block", new BlockBreakInfo(1)), "customies:example_block", $model);
-}
-
-// ...
-```
+If your block contains a different model
 
 > More information about materials and the different properties can be found on [docs.microsoft.com](https://docs.microsoft.com/en-us/minecraft/creator/reference/content/blockreference).
 
@@ -78,21 +61,3 @@ public function onEnable(): void {
 ```
 
 > More information about creative categories and groups can be found on [docs.microsoft.com](https://docs.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_creative_category).
-
-# Updating from v1.0.7 -> v1.1.0
-In Customise v1.1.0, the method for registering custom blocks changed to be more dynamic and user friendly. Instead of providing the name and `BlockBreakInfo` to the `registerBlock()` method, you are now required to provide a `Closure` which returns a `Block` with the provided ID. Below is an example difference between the two versions for registering a custom block.
-```diff
-use customiesdevs\customies\block\CustomiesBlockFactory;
-use pocketmine\block\BlockBreakInfo;
-use pocketmine\block\BlockIdentifier;
-
-// ...
-
-public function onEnable(): void {
--	CustomiesBlockFactory::getInstance()->registerBlock(Block::class, "customies:example_block", "Example Block", new BlockBreakInfo(1));
-+	CustomiesBlockFactory::getInstance()->registerBlock(static fn(int $id) => new Block(new BlockIdentifier($id, 0), "Example Block", new BlockBreakInfo(1)));
-}
-
-// ...
-```
-> You can learn more about this change and why it was necessary [here](https://github.com/CustomiesDevs/Customies/pull/37).

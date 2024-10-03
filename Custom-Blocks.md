@@ -1,5 +1,5 @@
 # Basics
-Registering a custom block can either be done with or without a model using the `CustomiesBlockFactory` class. Without a model all you need to do is register the block by providing a `Closure` and the identifier of the block. The closure must be of the type `Closure(int): Block`, where the int is the ID that should be used for the block. This **DOES NOT** allow you to use a custom ID for the block, and will cause issues if you do not use the provided value.
+Registering a custom block can either be done with or without a model using the `CustomiesBlockFactory` class. Without a model all you need to do is register the block by providing a `Closure` and the identifier of the block. The closure must be of the type `Closure(): Block`. This **DOES NOT** allow you to use a custom ID for the block, and will cause issues if you do not use the provided value.
 
 ```php
 use customiesdevs\customies\block\CustomiesBlockFactory;

@@ -6,8 +6,4 @@
 - [Custom Item Guide](https://github.com/Amblydia/Customies/wiki/Custom-Items)
   - [Item Components List ](https://github.com/Amblydia/Customies/wiki/Items-Components)
 - [Custom Entity Guide](https://github.com/Amblydia/Customies/wiki/Custom-Entities)
-- [Custom Sounds Guide](https://github.com/Amblydia/Customies/wiki/Custom-Sounds)
-- [Custom Particles Guide](https://github.com/Amblydia/Customies/wiki/Custom-Particles)
-- [Custom Animation Guide](https://github.com/Amblydia/Customies/wiki/Custom-Animation)
-- [Migrating To Fork](https://github.com/Amblydia/Customies/wiki/Migrating-Fork)
 - [Examples](https://github.com/Amblydia/Customies/wiki/Examples)

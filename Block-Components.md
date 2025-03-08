@@ -5,6 +5,7 @@ Determines whether the block is breathable by defining if the block is treated a
 |                | Type   | Default Value                           | Description        |
 | -------------- | ------ | --------------------------------------- | ------------------ |
 | $breathability | string | "solid" OR BreathablityComponent::SOLID | State of the block |
+
 These are the available values you can use:
 
 | SOLID | "solid" |

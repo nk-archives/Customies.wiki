@@ -14,9 +14,9 @@ public function onEnable(): void {
 	CustomiesBlockFactory::getInstance()->registerBlock(
 		static fn() => new ExampleBlock( // Same as your block class
                 new BlockIdentifier(BlockTypeIds::newId()), // assigns a block id to it
-                "Example Block", // Name of the block eg: `Grass Block`
+                "Example Block", // Name of the block eg: "Grass Block"
                 new BlockTypeInfo(new BlockBreakInfo(1))),
-		"customies:example_block" // Name/Identifier of the block eg: `minecraft:grass_block`
+		"customies:example_block" // Name/Identifier of the block eg: "minecraft:grass_block"
 	);
 }
 

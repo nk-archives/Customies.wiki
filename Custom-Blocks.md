@@ -29,6 +29,7 @@ public function onEnable(): void {
 To get a custom block you need to use the `CustomiesBlockFactory` instead of the regular block factory so you can get the block from the custom identifier instead of a numeric id.
 ```php
 $block = CustomiesBlockFactory::getInstance()->get("customies:example_block");
+// If you want to get the block as a item then use "Block->asItem()"
 ```
 # Block Components
 Custom blocks can also have components which are used to change the behavior of blocks client side, such as making it flammable or giving it a model etc. To get started with components, you need to implement the `BlockComponents` interface, use the `BlockComponentsTrait` and call the `initComponent` method in the constructor of your class.

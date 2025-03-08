@@ -1,7 +1,6 @@
 - [Home](https://github.com/Amblydia/Customies/wiki)
 - [Custom Block Guide](https://github.com/Amblydia/Customies/wiki/Custom-Blocks)
   - [Block Components List](https://github.com/Amblydia/Customies/wiki/Block-Components)
-    - [Breathability Component](https://github.com/Amblydia/Customies/wiki/BreathabilityComponents)
   - [Block Permutation Guide](https://github.com/Amblydia/Customies/wiki/Block-Permutations)
   - [Block Trait Guide](https://github.com/Amblydia/Customies/wiki/Block-Trait)
   - [Block Examples](https://github.com/Amblydia/Customies/wiki/BlockExamples)

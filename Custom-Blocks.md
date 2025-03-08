@@ -1,21 +1,19 @@
 # Basics
-Registering a custom block can either be done with or without a model using the `CustomiesBlockFactory` class. Without a model all you need to do is register the block by providing a `Closure` and the identifier of the block. The closure must be of the type `Closure(): Block`. This **DOES NOT** allow you to use a custom ID for the block, and will cause issues if you do not use the provided value.
+Registering a custom block can be done using the `CustomiesBlockFactory` class. All you need to do is register the block by providing a `Closure` and the identifier of the block. The closure must be of the type `Closure(): Block`.
 
 ```php
 use customiesdevs\customies\block\CustomiesBlockFactory;
 use pocketmine\block\BlockBreakInfo;
 use pocketmine\block\BlockIdentifier;
+use pocketmine\block\BlockTypeIds;
+use pocketmine\block\BlockTypeInfo;
 
 // ...
 
 public function onEnable(): void {
 	CustomiesBlockFactory::getInstance()->registerBlock(
-		static fn() => new Block(new BlockIdentifier(BlockTypeIds::newId()),
-			"Example Block",
-			new BlockTypeInfo(new BlockBreakInfo(8.0))
-			),
-		"customies:example_block",
-		new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_ALL, CreativeInventoryInfo::NONE)
+		static fn() => new Block(new BlockIdentifier(BlockTypeIds::newId()), "Example Block", new BlockTypeInfo(new BlockBreakInfo(1))), 
+		"customies:example_block"
 	);
 }
 
@@ -41,20 +39,20 @@ If you want add the block to the creative inventory, you can provide a `Creative
 
 ```php
 use customiesdevs\customies\block\CustomiesBlockFactory;
-use customiesdevs\customies\block\Material;
-use customiesdevs\customies\block\Model;
 use customiesdevs\customies\item\CreativeInventoryInfo;
 use pocketmine\block\BlockBreakInfo;
 use pocketmine\block\BlockIdentifier;
-use pocketmine\math\Vector3;
+use pocketmine\block\BlockTypeIds;
+use pocketmine\block\BlockTypeInfo;
 
 // ...
 
 public function onEnable(): void {
-	$material = new Material(Material::TARGET_ALL, "example", Material::RENDER_METHOD_ALPHA_TEST);
-	$model = new Model([$material], "geometry.example", new Vector3(-8, 0, -8), new Vector3(16, 16, 16));
-	$creativeInfo = new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_NATURE, CreativeInventoryInfo::GROUP_WOOD);
-	CustomiesBlockFactory::getInstance()->registerBlock(static fn(int $id) => new Block(new BlockIdentifier($id, 0), "Example Block", new BlockBreakInfo(1)), "customies:example_block", $model, $creativeInfo);
+	CustomiesBlockFactory::getInstance()->registerBlock(
+		static fn() => new CustomBlock(new BlockIdentifier(BlockTypeIds::newId()), "Example Block", new BlockTypeInfo(new BlockBreakInfo(1))), 
+		"customies:example_block",
+		new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_NATURE, CreativeInventoryInfo::GROUP_WOOD)
+	);
 }
 
 // ...

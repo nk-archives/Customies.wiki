@@ -1,4 +1,3 @@
-# Block Components
 # Breathability Component
 Determines whether the block is breathable by defining if the block is treated as a `solid` or as `air`. The default is `solid` if this component is omitted.
 ## Values

@@ -98,3 +98,89 @@ Describes the friction for this block in a range of `0.0` to `0.9`. Friction aff
 $this->addComponent(new FrictionComponent(0.4));
 ```
 # Geometry Component
+The description identifier of the geometry to use to render this block. This identifier must either match an existing geometry identifier in any of the loaded resource packs or be one of the currently supported Vanilla identifiers: `"minecraft:geometry.full_block"` or `"minecraft:geometry.cross"`.
+## Values
+
+|           | Type   | Default Value                   | Description |
+| --------- | ------ | ------------------------------- | ----------- |
+| $geometry | string | "minecraft:geometry.full_block" |             |
+## Examples
+```php
+$this->addComponent(new GeometryComponent("geometry.example"));
+```
+# Light Dampening Component
+The amount that light will be dampened when it passes through the block, in a range (0-15). Higher value means the light will be dampened more.
+## Values
+
+|            | Type | Default Value | Description |
+| ---------- | ---- | ------------- | ----------- |
+| $dampening | int  | 15            |             |
+## Examples
+```php
+$this->addComponent(new LightDampeningComponent(15));
+```
+# Light Emission Component
+The amount of light this block will emit in a range (0-15). Higher value means more light will be emitted.
+## Values
+
+|           | Type | Default Value | Description |
+| --------- | ---- | ------------- | ----------- |
+| $emission | int  | 0             |             |
+## Examples
+```php
+$this->addComponent(new LightEmissionComponent(0));
+```
+# Material Instances Component
+The material instances for a block. Maps face or material_instance names in a geometry file to an actual material instance. You can assign a material instance object to any of these faces: `"up"`, `"down"`, `"north"`, `"south"`, `"east"`, `"west"`, or `"*"`. You can also give an instance the name of your choosing such as "my_instance", and then assign it to a face by doing "north":"my_instance".
+## Values
+
+|            | Type         | Default Value | Description |
+| ---------- | ------------ | ------------- | ----------- |
+| $materials | `Material[]` |               |             |
+## Material
+
+|                   | Type   | Default Value | Description |
+| ----------------- | ------ | ------------- | ----------- |
+| $target           | string |               |             |
+| $texture          | string |               |             |
+| $renderMethod     | string |               |             |
+| $faceDimming      | bool   | true          |             |
+| $ambientOcclusion | bool   | true          |             |
+### Const Values
+
+| Targets      |         |     | Render Methods           |              |
+| ------------ | ------- | --- | ------------------------ | ------------ |
+| TARGET_ALL   | "*"     |     | RENDER_METHOD_ALPHA_TEST | "alpha_test" |
+| TARGET_SIDES | "sides" |     | RENDER_METHOD_BLEND      | "blend"      |
+| TARGET_UP    | "up"    |     | RENDER_METHOD_OPAQUE     | "opaque"     |
+| TARGET_DOWN  | "down"  |     |                          |              |
+| TARGET_NORTH | "north" |     |                          |              |
+| TARGET_EAST  | "east"  |     |                          |              |
+| TARGET_SOUTH | "south" |     |                          |              |
+| TARGET_WEST  | "west"  |     |                          |              |
+## Examples
+```php
+$this->addComponent(new MaterialInstancesComponent([new Material(Material::TARGET_ALL, "example_block", Material::RENDER_METHOD_OPAQUE)]));
+```
+# Selection Box Component
+Defines the area of the block that is selected by the player's cursor. If set to true, default values are used. If set to false, this block is not selectable by the player's cursor. If this component is omitted, default values are used.
+## Values
+
+|                  | Type    | Default Value         | Description                                                                                                                                                  |
+| ---------------- | ------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| $useSelectionBox | bool    | true                  |                                                                                                                                                              |
+| $origin          | Vector3 | `Vector3(-8, 0, -8)`  | Minimal position of the bounds of the selection box. "origin" is specified as `[x, y, z]` and must be in the range `[-8, 0, -8]` to `[8, 16, 8]`, inclusive. |
+| $size            | Vector3 | `Vector3(16, 16, 16)` | Size of each side of the selection box. Size is specified as `[x, y, z]`. "origin" + "size" must be in the range `[-8, 0, -8]` to `[8, 16, 8]`, inclusive.   |
+
+## Examples
+```php
+// Default Values
+$this->addComponent(new SelectionBoxComponent()); // OR
+$this->addComponent(new SelectionBoxComponent(true));
+
+// Changed Values
+$this->addComponent(new SelectionBoxComponent(true, new Vector3(-6, 1, -6), new Vector3(16, 16, 16)));
+
+// Disable Selection
+$this->addComponent(new SelectionBoxComponent(false));
+```

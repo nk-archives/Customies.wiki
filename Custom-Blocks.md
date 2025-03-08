@@ -12,8 +12,11 @@ use pocketmine\block\BlockTypeInfo;
 
 public function onEnable(): void {
 	CustomiesBlockFactory::getInstance()->registerBlock(
-		static fn() => new ExampleBlock(new BlockIdentifier(BlockTypeIds::newId()), "Example Block", new BlockTypeInfo(new BlockBreakInfo(1))), 
-		"customies:example_block"
+		static fn() => new ExampleBlock( // Same as your block class
+                new BlockIdentifier(BlockTypeIds::newId()), // assigns a block id to it
+                "Example Block", // Name of the block eg: `Grass Block`
+                new BlockTypeInfo(new BlockBreakInfo(1))),
+		"customies:example_block" // Name/Identifier of the block eg: `minecraft:grass_block`
 	);
 }
 

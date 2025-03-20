@@ -16,5 +16,4 @@
   - [Block Permutation Guide](https://github.com/Amblydia/Customies/wiki/Block-Permutations)
 - [Custom Item Guide](https://github.com/Amblydia/Customies/wiki/Custom-Items)
   - [Item Components List ](https://github.com/Amblydia/Customies/wiki/Items-Components)
-  - [Item Examples](https://github.com/Amblydia/Customies/wiki/ItemExamples)
 - [Custom Entity Guide](https://github.com/Amblydia/Customies/wiki/Custom-Entities)

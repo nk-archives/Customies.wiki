@@ -13,7 +13,7 @@
 	  - [Light Emission Component](https://github.com/Amblydia/Customies/wiki/Block-Components#light-emission-component)
 	  - [Material Instances Component](https://github.com/Amblydia/Customies/wiki/Block-Components#material-instances-component)
 	  - [Selection Box Component](https://github.com/Amblydia/Customies/wiki/Block-Components#selection-box-component)
-        - [Block Permutation Guide](https://github.com/Amblydia/Customies/wiki/Block-Permutations)
+  - [Block Permutation Guide](https://github.com/Amblydia/Customies/wiki/Block-Permutations)
 - [Custom Item Guide](https://github.com/Amblydia/Customies/wiki/Custom-Items)
 	- [Item Components List ](https://github.com/Amblydia/Customies/wiki/Items-Components)
 - [Custom Entity Guide](https://github.com/Amblydia/Customies/wiki/Custom-Entities)

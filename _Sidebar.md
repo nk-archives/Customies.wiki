@@ -15,5 +15,5 @@
 	  - [Selection Box Component](https://github.com/CustomiesDevs/Customies/wiki/Block-Components#selection-box-component)
   - [Block Permutation Guide](https://github.com/CustomiesDevs/Customies/wiki/Block-Permutations)
 - [Custom Item Guide](https://github.com/CustomiesDevs/Customies/wiki/Custom-Items)
-	  - [Item Components List ](https://github.com/CustomiesDevs/Customies/wiki/Items-Components)
+  - [Item Components List ](https://github.com/CustomiesDevs/Customies/wiki/Items-Components)
 - [Custom Entity Guide](https://github.com/CustomiesDevs/Customies/wiki/Custom-Entities)

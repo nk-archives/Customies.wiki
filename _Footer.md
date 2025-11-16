@@ -1,3 +1,3 @@
-For support with the Customies API, you can [join our Discord](https://discord.gg/HPjzCzxx).
+For support with the Customies API, you can [join our Discord](https://discord.gg/djb3H3Ytxp).
 
-Copyright © 2024 CustomiesDevs/Customies & Amblydia
+Copyright © 2025 CustomiesDevs/Customies

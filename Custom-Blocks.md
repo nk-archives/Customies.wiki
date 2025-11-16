@@ -11,13 +11,18 @@ use pocketmine\block\BlockTypeInfo;
 // ...
 
 public function onEnable(): void {
-	CustomiesBlockFactory::getInstance()->registerBlock(
-		static fn() => new ExampleBlock( // Same as your block class
-                new BlockIdentifier(BlockTypeIds::newId()), // assigns a block id to it
-                "Example Block", // Name of the block eg: "Grass Block"
-                new BlockTypeInfo(new BlockBreakInfo(1))),
-		"customies:example_block" // Name/Identifier of the block eg: "minecraft:grass_block"
-	);
+	try{
+		CustomiesBlockFactory::getInstance()->registerBlock(
+			static fn() => new ExampleBlock(
+				new BlockIdentifier(BlockTypeIds::newId()), // assigns a block id to it
+				"Example Block", // Name of the block eg: "Grass Block"
+				new BlockTypeInfo(new BlockBreakInfo(8.0))
+			),
+			"customies:example_block"  // Name/Identifier of the block eg: "minecraft:grass_block"
+		);
+	}catch(\Throwable $e){
+		$this->getLogger()->info("Custom Block Reg: ".$e->getMessage());
+	}
 }
 
 // ...
@@ -44,10 +49,21 @@ use pocketmine\block\BlockTypeInfo;
 class ExampleBlock extends Block implements BlockComponents {
 	use BlockComponentsTrait;
 
-	public function __construct(BlockIdentifier $idInfo, string $name = Unknown, BlockTypeInfo $typeInfo) {
-		parent::__construct($idInfo, $name, $typeInfo);
-		$this->initComponent("example_block");
-	}
+	public function __construct(BlockIdentifier $idInfo, string $name = "Unknown", BlockTypeInfo $typeInfo){
+        parent::__construct($idInfo, $name, $typeInfo);
+		parent::__construct($idInfo, $name, $typeInfo); // or add the code from closure to here
+        $this->initComponent("example_block", false); // false if no custom geo or remove this line and use the below stuff
+        $this->addComponent(new CollisionBoxComponent(true));
+        $this->addComponent(new SelectionBoxComponent(true));
+        $this->addComponent(new GeometryComponent("geometry.example_block"));
+        $this->addComponent(new MaterialInstancesComponent([
+                new Material(
+                Material::TARGET_ALL,
+                "example_block",
+                Material::RENDER_METHOD_ALPHA_TEST,
+            )
+        ]));
+    }
 }
 ```
 Now that you have an block with components, you can add components using the `addComponent` methods.
@@ -76,7 +92,11 @@ use pocketmine\block\BlockTypeInfo;
 
 public function onEnable(): void {
 	CustomiesBlockFactory::getInstance()->registerBlock(
-		static fn() => new CustomBlock(new BlockIdentifier(BlockTypeIds::newId()), "Example Block", new BlockTypeInfo(new BlockBreakInfo(1))), 
+		static fn() => new ExampleBlock(
+			new BlockIdentifier(BlockTypeIds::newId()),
+			"Example Block",
+			new BlockTypeInfo(new BlockBreakInfo(8.0)),
+		)),
 		"customies:example_block",
 		new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_NATURE, CreativeInventoryInfo::GROUP_WOOD)
 	);

@@ -1,5 +1,5 @@
 # Registering an Item
-Registering a custom item is as simple as registering a normal item, but the ID is calculated for you. All you need to
+Registering a custom item is as simple as registering a normal item. All you need to
 do is use the `CustomiesItemFactory` class to register the item, and fetch it as you would with a vanilla item.
 
 ```php
@@ -8,7 +8,11 @@ use customiesdevs\customies\item\CustomiesItemFactory;
 // ...
 
 public function onEnable(): void {
-	CustomiesItemFactory::getInstance()->registerItem(Item::class, "customies:example_item", "Example Item");
+    try{
+		CustomiesItemFactory::getInstance()->registerItem(static fn() => new CustomItem(), "customies:custom_item");
+    }catch(\Throwable $e){
+		$this->getLogger()->info("Custom Block Reg: ".$e->getMessage());
+    }
 }
 
 // ...
@@ -17,7 +21,7 @@ public function onEnable(): void {
 # Getting an Item
 To get a custom item you need to use the `CustomiesItemFactory` instead of the regular item factory so you can get the item from the custom identifier instead of needing a numeric id.
 ```php
-$item = CustomiesItemFactory::getInstance()->get("customies:example_item");
+$item = CustomiesItemFactory::getInstance()->get("customies:custom_item");
 ```
 
 # Item Components
@@ -28,12 +32,12 @@ use customiesdevs\customies\item\ItemComponents;
 use customiesdevs\customies\item\ItemComponentsTrait;
 use pocketmine\item\Item;
 
-class ExampleItem extends Item implements ItemComponents {
+class CustomItem extends Item implements ItemComponents {
 	use ItemComponentsTrait;
 
-	public function __construct(ItemIdentifier $identifier, string $name = "Unknown") {
-		parent::__construct($identifier, $name);
-		$this->initComponent("example_item");
+	public function __construct() {
+		parent::__construct(new ItemIdentifier(ItemTypeIds::newId()), "Custom item");
+		$this->initComponent("custom_item"); // texture file for the item icon
 	}
 }
 ```
@@ -57,8 +61,14 @@ use customiesdevs\customies\item\CreativeInventoryInfo;
 
 // ...
 
-$creativeInfo = new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_EQUIPMENT, CreativeInventoryInfo::GROUP_SWORD);
-$this->initComponent("example_item", $creativeInfo);
+public function onEnable(): void {
+    try{
+		$creativeInfo = new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_EQUIPMENT, CreativeInventoryInfo::NONE);
+		CustomiesItemFactory::getInstance()->registerItem(static fn() => new CustomItem(), "customies:custom_item", $creativeInfo);
+    }catch(\Throwable $e){
+		$this->getLogger()->info("Custom Block Reg: ".$e->getMessage());
+    }
+}
 
 // ...
 ```

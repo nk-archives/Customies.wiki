@@ -1,4 +1,5 @@
-Welcome to the Customies wiki!
+Welcome to the Customies wiki! | `Wiki Current Version: 1.4.0`
+
 
 # Content
 - [Custom Block Guides](https://github.com/Amblydia/Customies/wiki/Custom-Blocks)

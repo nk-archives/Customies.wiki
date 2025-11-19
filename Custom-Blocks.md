@@ -13,12 +13,12 @@ use pocketmine\block\BlockTypeInfo;
 public function onEnable(): void {
 	try{
 		CustomiesBlockFactory::getInstance()->registerBlock(
-			static fn() => new ExampleBlock(
-				new BlockIdentifier(BlockTypeIds::newId()), // assigns a block id to it
-				"Example Block", // Name of the block eg: "Grass Block"
-				new BlockTypeInfo(new BlockBreakInfo(8.0))
+			blockFunc: static fn() => new ExampleBlock(
+					new BlockIdentifier(BlockTypeIds::newId()), // assigns a block id to it, you can also use the same method from item regi
+					"Example Block", // Name of the block eg: "Grass Block"
+					new BlockTypeInfo(new BlockBreakInfo(8.0))
 			),
-			"customies:example_block"  // Name/Identifier of the block eg: "minecraft:grass_block"
+			identifier:"customies:example_block" // Name/Identifier of the block eg: "minecraft:grass_block"
 		);
 	}catch(\Throwable $e){
 		$this->getLogger()->info("Custom Block Reg: ".$e->getMessage());
@@ -50,8 +50,13 @@ class ExampleBlock extends Block implements BlockComponents {
 	use BlockComponentsTrait;
 
 	public function __construct(BlockIdentifier $idInfo, string $name = "Unknown", BlockTypeInfo $typeInfo){
-        parent::__construct($idInfo, $name, $typeInfo);
-		parent::__construct($idInfo, $name, $typeInfo); // or add the code from closure to here
+		parent::__construct($idInfo, $name, $typeInfo);
+		// or add the code from closure to here from regi
+		// parent::__construct(
+		// 	new BlockIdentifier(BlockTypeIds::newId()),
+		// 	"ExampleBlock",
+		// 	new BlockTypeInfo(BlockBreakInfo::indestructible())
+		// );
         $this->initComponent("example_block", false); // false if no custom geo or remove this line and use the below stuff
         $this->addComponent(new CollisionBoxComponent(true));
         $this->addComponent(new SelectionBoxComponent(true));
@@ -92,13 +97,13 @@ use pocketmine\block\BlockTypeInfo;
 
 public function onEnable(): void {
 	CustomiesBlockFactory::getInstance()->registerBlock(
-		static fn() => new ExampleBlock(
-			new BlockIdentifier(BlockTypeIds::newId()),
-			"Example Block",
-			new BlockTypeInfo(new BlockBreakInfo(8.0)),
-		)),
-		"customies:example_block",
-		new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_NATURE, CreativeInventoryInfo::GROUP_WOOD)
+		blockFunc: static fn() => new ExampleBlock(
+				new BlockIdentifier(BlockTypeIds::newId()),
+				"Example Block",
+				new BlockTypeInfo(new BlockBreakInfo(8.0))
+		),
+		identifier:"customies:example_block",
+		creativeInfo: new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_NATURE, CreativeInventoryInfo::GROUP_NONE)
 	);
 }
 

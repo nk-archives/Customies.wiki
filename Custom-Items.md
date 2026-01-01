@@ -6,6 +6,12 @@ Learn how to create custom items with components in PocketMine-MP using Customie
 
 ### 1. Create Your Item Class
 
+Every Customies item:
+1. Extends a PocketMine item class (Item, Sword, Food, Armor etc.)
+2. Implements `ItemComponents`
+3. Uses `ItemComponentsTrait`
+4. Adds *components* in the constructor using `addComponent()`
+
 ```php
 use customiesdevs\customies\item\ItemComponents;
 use customiesdevs\customies\item\ItemComponentsTrait;
@@ -28,19 +34,22 @@ class Ruby extends Item implements ItemComponents {
 }
 ```
 
-### 2. Register Your Item
-
+### 2. Register Your Item on Plugin Enable
+> Note: do not use this on `onLoad()`, as Customies may not be ready yet.
 ```php
 use customiesdevs\customies\item\CustomiesItemFactory;
 use pocketmine\item\ItemTypeIds;
 
 public function onEnable(): void {
+	// get a new unique item ID
     $newId = ItemTypeIds::newId();
+	// register the item
     CustomiesItemFactory::getInstance()->registerItem(
         itemFunc: static fn() => new Ruby(
             new ItemIdentifier($newId),
             "Ruby"
         ),
+		// The identifier must be namespaced (whatever:item_name)
         identifier: "myplugin:ruby"
     );
 }
@@ -362,6 +371,7 @@ CustomiesItemFactory::getInstance()->registerItem(
     itemFunc: fn() => new MySword($damage), // Don't do this!
     identifier: "myplugin:my_sword"
 );
+// Implement all item logic inside the item class instead.
 ```
 
 ### Component Organization
@@ -383,6 +393,26 @@ public function __construct(ItemIdentifier $idInfo, string $name = "Unknown") {
     $this->addComponent(new HandEquippedComponent(true));
     $this->addComponent(new EnchantableComponent(...));
 }
+```
+
+### Common Mistakes
+- Forgetting to implement `ItemComponents` or use `ItemComponentsTrait`
+- Not using namespaced identifiers (e.g., `myplugin:item_name`)
+- extures/item_texture.json not matching the `IconComponent` texture ID
+- Reusing Runtime IDs for different items.
+> Each custom item must have a unique runtime ID.
+```php
+$id = ItemTypeIds::newId();
+
+...registerItem(fn() => new ItemA(new ItemIdentifier($id)), "plugin:item_a");
+...registerItem(fn() => new ItemB(new ItemIdentifier($id)), "plugin:item_b");
+// ❌ This will cause conflicts!
+
+// ✅ Use unique IDs
+$idA = ItemTypeIds::newId();
+$idB = ItemTypeIds::newId();
+...registerItem(fn() => new ItemA(new ItemIdentifier($idA)), "plugin:item_a");
+...registerItem(fn() => new ItemB(new ItemIdentifier($idB)), "plugin:item_b");
 ```
 
 ---

@@ -9,8 +9,8 @@ Creating a custom block takes three steps:
 ### 1. Create Your Block Class
 
 ```php
-use customiesdevs\customies\block\BlockComponents;
-use customiesdevs\customies\block\traits\BlockComponentsTrait;
+use customiesdevs\customies\block\component\BlockComponents;
+use customiesdevs\customies\block\component\BlockComponentsTrait;
 use pocketmine\block\Block;
 use pocketmine\block\BlockIdentifier;
 use pocketmine\block\BlockTypeInfo;
@@ -18,7 +18,7 @@ use pocketmine\block\BlockTypeInfo;
 class ExampleBlock extends Block implements BlockComponents {
     use BlockComponentsTrait;
 
-    public function __construct(BlockIdentifier $idInfo, string $name, BlockTypeInfo $typeInfo) {
+    public function __construct(BlockIdentifier $idInfo, string $name, BlockTypeInfo $typeInfo){
         parent::__construct($idInfo, $name, $typeInfo);
         // Add components in constructor
     }
@@ -35,6 +35,7 @@ use pocketmine\block\BlockTypeIds;
 use pocketmine\block\BlockTypeInfo;
 
 public function onEnable(): void {
+	$id = BlockTypeIds::newId();
     CustomiesBlockFactory::getInstance()->registerBlock(
         blockFunc: static fn() => new ExampleBlock(
             new BlockIdentifier(BlockTypeIds::newId()),
@@ -76,6 +77,7 @@ class MyBlock extends Block implements BlockComponents {
     public function __construct(BlockIdentifier $idInfo, string $name, BlockTypeInfo $typeInfo) {
         parent::__construct($idInfo, $name, $typeInfo);
         $this->addComponent(new GeometryComponent("geometry.my_block"));
+		// Default 16 x 16 x 16 collision box
         $this->addComponent(new CollisionBoxComponent(true));
     }
 }
@@ -88,9 +90,10 @@ class MyBlock extends Block implements BlockComponents {
 ### Basic Registration
 
 ```php
+$id = BlockTypeIds::newId()
 CustomiesBlockFactory::getInstance()->registerBlock(
     blockFunc: static fn() => new ExampleBlock(
-        new BlockIdentifier(BlockTypeIds::newId()),
+        new BlockIdentifier($id),
         "Example Block",
         new BlockTypeInfo(new BlockBreakInfo(8.0))
     ),
@@ -105,9 +108,10 @@ Add your block to the creative menu with category and group:
 ```php
 use customiesdevs\customies\item\CreativeInventoryInfo;
 
+$id = BlockTypeIds::newId()
 CustomiesBlockFactory::getInstance()->registerBlock(
     blockFunc: static fn() => new ExampleBlock(
-        new BlockIdentifier(BlockTypeIds::newId()),
+        new BlockIdentifier($id),
         "Example Block",
         new BlockTypeInfo(new BlockBreakInfo(8.0))
     ),
@@ -122,6 +126,7 @@ CustomiesBlockFactory::getInstance()->registerBlock(
 **Available Categories**: `CATEGORY_CONSTRUCTION`, `CATEGORY_NATURE`, `CATEGORY_EQUIPMENT`, `CATEGORY_ITEMS`
 
 **Available Groups**: `GROUP_WOOD`, `GROUP_STONE`, `GROUP_ORES`, `GROUP_NONE`, etc.
+for full list, see `CreativeInventoryInfo` class.
 
 ---
 
@@ -132,8 +137,8 @@ CustomiesBlockFactory::getInstance()->registerBlock(
 Basic block with default collision:
 
 ```php
-use customiesdevs\customies\block\BlockComponents;
-use customiesdevs\customies\block\traits\BlockComponentsTrait;
+use customiesdevs\customies\block\component\BlockComponents;
+use customiesdevs\customies\block\component\BlockComponentsTrait;
 use customiesdevs\customies\block\component\MaterialInstancesComponent;
 use customiesdevs\customies\block\properties\Material;
 use customiesdevs\customies\block\properties\RenderMethod;
@@ -195,8 +200,8 @@ use customiesdevs\customies\block\component\CollisionBoxComponent;
 use customiesdevs\customies\block\component\SelectionBoxComponent;
 use customiesdevs\customies\block\properties\Material;
 use customiesdevs\customies\block\properties\RenderMethod;
+use customiesdevs\customies\block\properties\Box;
 use pocketmine\math\Vector3;
-use customiesdevs\customies\util\Box;
 
 class CustomModelBlock extends Block implements BlockComponents {
     use BlockComponentsTrait;
@@ -214,7 +219,9 @@ class CustomModelBlock extends Block implements BlockComponents {
         
         // Define selection box (same as collision)
         $this->addComponent(new SelectionBoxComponent(
-            new Box(new Vector3(0.25, 0, 0.25), new Vector3(0.5, 1, 0.5))
+			true,
+			new Vector3(0.25, 0, 0.25),
+			new Vector3(0.5, 1, 0.5)
         ));
         
         // Apply texture with alpha test (cut-out transparency)
@@ -323,7 +330,6 @@ RenderMethod::BLEND_TO_OPAQUE                     // Distance-based: blend → o
 - `PlacementFilterComponent` - Placement rules
 
 ### Advanced
-- `BreathabilityComponent` - Can players breathe inside?
 - `TransformationComponent` - Rotation/placement rules
 
 ---
@@ -350,8 +356,6 @@ YourPlugin/
     blocks/           # Block classes
       CustomBlock.php
       AnotherBlock.php
-  resources/
-    blocks.json       # Block definitions (if using resource packs)
 ```
 
 ---

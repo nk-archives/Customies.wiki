@@ -2,8 +2,6 @@
 
 This guide shows you how to create custom blocks with components using Customies.
 
----
-
 ## Quick Start
 
 Creating a custom block takes three steps:

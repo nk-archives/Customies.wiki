@@ -36,18 +36,6 @@ class CustomEffectComponent implements ItemComponent {
         // Return array if it should be added to item_properties tag
         return null;
     }
-    
-    public static function fromJson(mixed $data): static {
-        if (!is_array($data)) {
-            throw new \InvalidArgumentException("Expected array");
-        }
-        
-        return new self(
-            $data["effect"] ?? throw new \InvalidArgumentException("Missing effect"),
-            $data["duration"] ?? 100,
-            $data["amplifier"] ?? 0
-        );
-    }
 }
 ```
 
@@ -111,18 +99,6 @@ class CustomSoundComponent implements BlockComponent {
             "pitch" => $this->pitch
         ];
     }
-    
-    public static function fromJson(mixed $data): static {
-        if (!is_array($data)) {
-            throw new \InvalidArgumentException("Expected array");
-        }
-        
-        return new self(
-            $data["sound"] ?? throw new \InvalidArgumentException("Missing sound"),
-            $data["volume"] ?? 1.0,
-            $data["pitch"] ?? 1.0
-        );
-    }
 }
 ```
 
@@ -165,14 +141,12 @@ Must implement:
 - `getName(): string` - Component identifier (e.g., "myplugin:my_component")
 - `getValue(): array` - NBT data for serialization
 - `getPropertyMapping(): ?array` - Property mappings or null
-- `static fromJson(mixed $data): static` - Deserialize from JSON
 
 ### BlockComponent
 
 Must implement:
 - `getName(): string` - Component identifier
 - `getValue(): array` - NBT data for serialization
-- `static fromJson(mixed $data): static` - Deserialize from JSON
 
 ## Best Practices
 
@@ -193,17 +167,7 @@ Must implement:
    }
    ```
 
-3. **Validate in fromJson**:
-   ```php
-   public static function fromJson(mixed $data): static {
-       if (!is_array($data)) {
-           throw new \InvalidArgumentException("Expected array");
-       }
-       return new self($data["value"]);
-   }
-   ```
-
-4. **Use namespaced component names**:
+3. **Use namespaced component names**:
    ```php
    public function getName(): string {
        return "myplugin:my_component"; // Good
@@ -211,7 +175,7 @@ Must implement:
    }
    ```
 
-5. **Document your component**:
+4. **Document your component**:
    ```php
    /**
     * Applies a custom effect when the item is used.

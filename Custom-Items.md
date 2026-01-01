@@ -8,8 +8,9 @@ Learn how to create custom items with components in PocketMine-MP using Customie
 
 ```php
 use customiesdevs\customies\item\ItemComponents;
-use customiesdevs\customies\item\traits\ItemComponentsTrait;
+use customiesdevs\customies\item\ItemComponentsTrait;
 use customiesdevs\customies\item\component\MaxStackSizeComponent;
+use customiesdevs\customies\item\component\GlintComponent;
 use customiesdevs\customies\item\component\IconComponent;
 use pocketmine\item\Item;
 use pocketmine\item\ItemIdentifier;
@@ -22,6 +23,7 @@ class Ruby extends Item implements ItemComponents {
         
         $this->addComponent(new MaxStackSizeComponent(64));
         $this->addComponent(new IconComponent("ruby"));
+        $this->addComponent(new GlintComponent(true));
     }
 }
 ```
@@ -33,9 +35,10 @@ use customiesdevs\customies\item\CustomiesItemFactory;
 use pocketmine\item\ItemTypeIds;
 
 public function onEnable(): void {
+    $newId = ItemTypeIds::newId();
     CustomiesItemFactory::getInstance()->registerItem(
         itemFunc: static fn() => new Ruby(
-            new ItemIdentifier(ItemTypeIds::newId()),
+            new ItemIdentifier($newId),
             "Ruby"
         ),
         identifier: "myplugin:ruby"
@@ -83,8 +86,9 @@ $components = $this->getComponents();
 ### Basic Registration
 
 ```php
+$id = ItemTypeIds::newId();
 CustomiesItemFactory::getInstance()->registerItem(
-    itemFunc: static fn() => new MyItem(new ItemIdentifier(ItemTypeIds::newId()), "My Item"),
+    itemFunc: static fn() => new MyItem(new ItemIdentifier($id), "My Item"),
     identifier: "myplugin:my_item"
 );
 ```
@@ -96,9 +100,10 @@ Add your item to the creative menu:
 ```php
 use customiesdevs\customies\item\CreativeInventoryInfo;
 
+$id = ItemTypeIds::newId();
 CustomiesItemFactory::getInstance()->registerItem(
     itemFunc: static fn() => new CustomSword(
-        new ItemIdentifier(ItemTypeIds::newId()),
+        new ItemIdentifier($id),
         "Custom Sword"
     ),
     identifier: "myplugin:custom_sword",
@@ -143,10 +148,14 @@ class Emerald extends Item implements ItemComponents {
 ### Food Item
 
 ```php
+use pocketmine\item\Food;
 use customiesdevs\customies\item\component\FoodComponent;
 use customiesdevs\customies\item\component\UseAnimationComponent;
+use customiesdevs\customies\item\component\UseModifiersComponent;
+use customiesdevs\customies\item\component\TagsComponent;
+...
 
-class MagicApple extends Item implements ItemComponents {
+class MagicApple extends Food implements ItemComponents {
     use ItemComponentsTrait;
     
     public function __construct(ItemIdentifier $idInfo, string $name = "Unknown") {
@@ -154,8 +163,14 @@ class MagicApple extends Item implements ItemComponents {
         
         $this->addComponent(new MaxStackSizeComponent(64));
         $this->addComponent(new IconComponent("magic_apple"));
-        $this->addComponent(new FoodComponent(8, 12.8));
+        $this->addComponent(new FoodComponent(
+			canAlwaysEat: false,
+			nutrition: 8,
+			saturationModifier: 12.8
+		));
+		$this->addComponent(new UseModifiersComponent(0.32, 1.6));
         $this->addComponent(new UseAnimationComponent(UseAnimationComponent::ANIMATION_EAT));
+		$this->addComponent(new TagsComponent(["minecraft:is_food"]));
     }
 }
 ```
@@ -193,10 +208,12 @@ class SuperPickaxe extends Item implements ItemComponents {
 ### Armor Item
 
 ```php
+use pocketmine\item\Armor;
 use customiesdevs\customies\item\component\WearableComponent;
 use customiesdevs\customies\item\component\DamageAbsorptionComponent;
+use customiesdevs\customies\item\properties\DamageCause;
 
-class CustomHelmet extends Item implements ItemComponents {
+class CustomHelmet extends Armor implements ItemComponents {
     use ItemComponentsTrait;
     
     public function __construct(ItemIdentifier $idInfo, string $name = "Unknown") {
@@ -206,8 +223,10 @@ class CustomHelmet extends Item implements ItemComponents {
         $this->addComponent(new IconComponent("custom_helmet"));
         $this->addComponent(new DurabilityComponent(500));
         
-        $this->addComponent(new WearableComponent(WearableComponent::SLOT_HELMET));
-        $this->addComponent(new DamageAbsorptionComponent(4));
+        $this->addComponent(new WearableComponent(WearableComponent::SLOT_ARMOR_HEAD, 4, true));
+        $this->addComponent(new DamageAbsorptionComponent(
+			[DamageCause::PROJECTILE, DamageCause::ANVIL]
+		));
     }
 }
 ```
@@ -217,11 +236,12 @@ class CustomHelmet extends Item implements ItemComponents {
 Combat item with damage and durability.
 
 ```php
+use pocketmine\item\Sword;
 use customiesdevs\customies\item\component\DamageComponent;
 use customiesdevs\customies\item\component\DurabilityComponent;
 use customiesdevs\customies\item\component\HandEquippedComponent;
 
-class CustomSword extends Item implements ItemComponents {
+class CustomSword extends Sword implements ItemComponents {
     use ItemComponentsTrait;
     
     public function __construct(ItemIdentifier $idInfo, string $name = "Unknown") {
@@ -240,10 +260,11 @@ class CustomSword extends Item implements ItemComponents {
 Mining tool with block breaking speeds.
 
 ```php
+use pocketmine\item\Pickaxe;
 use customiesdevs\customies\item\component\DiggerComponent;
 use customiesdevs\customies\item\component\EnchantableComponent;
 
-class SuperPickaxe extends Item implements ItemComponents {
+class SuperPickaxe extends Pickaxe implements ItemComponents {
     use ItemComponentsTrait;
     
     public function __construct(ItemIdentifier $idInfo, string $name = "Unknown") {
@@ -291,34 +312,6 @@ class MagicApple extends Item implements ItemComponents {
 }
 ```
 
-### Armor (Helmet)
-
-Wearable armor piece with defense.
-
-```php
-use customiesdevs\customies\item\component\WearableComponent;
-use customiesdevs\customies\item\component\DamageAbsorptionComponent;
-
-class CustomHelmet extends Item implements ItemComponents {
-    use ItemComponentsTrait;
-    
-    public function __construct(ItemIdentifier $idInfo, string $name = "Unknown") {
-        parent::__construct($idInfo, $name);
-        $this->addComponent(new MaxStackSizeComponent(1));
-        $this->addComponent(new IconComponent("custom_helmet"));
-        $this->addComponent(new DurabilityComponent(500));
-        $this->addComponent(new WearableComponent(
-            WearableComponent::SLOT_HELMET
-        ));
-        $this->addComponent(new DamageAbsorptionComponent(4)); // Defense points
-        $this->addComponent(new EnchantableComponent(
-            EnchantableComponent::SLOT_HELMET,
-            10
-        ));
-    }
-}
-```
-
 ---
 
 ## Common Components
@@ -357,8 +350,9 @@ The closure passed to `registerItem()` is shared across threads. Keep it simple:
 
 ```php
 // ✅ Good - uses only serializable data
+$id = ItemTypeIds::newId();
 CustomiesItemFactory::getInstance()->registerItem(
-    itemFunc: static fn() => new MyItem(new ItemIdentifier(ItemTypeIds::newId()), "My Item"),
+    itemFunc: static fn() => new MyItem(new ItemIdentifier($id), "My Item"),
     identifier: "myplugin:my_item"
 );
 

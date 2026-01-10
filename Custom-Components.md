@@ -1,3 +1,5 @@
+# This Feature has yet to be implemented!!!
+
 # Creating Custom Components
 
 This guide shows you how to create your own custom components and register them with Customies.

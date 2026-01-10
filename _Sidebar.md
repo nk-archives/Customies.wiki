@@ -1,6 +1,6 @@
 - [Home](https://github.com/Amblydia/Customies/wiki)
 - [Custom Block Guide](https://github.com/Amblydia/Customies/wiki/Custom-Blocks)
-> [Custom Block Permutations/States Guide](https://github.com/Amblydia/Customies/wiki/Custom-Blocks)
+  - [Custom Block Permutations/States Guide](https://github.com/Amblydia/Customies/wiki/Block-Permutations)
 - [Custom Item Guide](https://github.com/Amblydia/Customies/wiki/Custom-Items)
 - [Custom Entity Guide](https://github.com/Amblydia/Customies/wiki/Custom-Entities)
 - [Custom Components Guide](https://github.com/Amblydia/Customies/wiki/Custom-Components)
